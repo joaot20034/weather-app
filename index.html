@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="sunny"> <!-- Default background -->
+    <div class="container">
+        
+        <!-- Header & Search -->
+        <header>
+            <div class="search-box card" style="animation-delay: 0.1s;">
+                <input type="text" id="search-input" placeholder="Search city...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            <!-- Error message container -->
+            <p id="error-msg"></p>
+        </header>
+
+        <main id="weather-content" class="hidden">
+            <!-- Current Weather Card -->
+            <section class="current-weather glass-card card" style="animation-delay: 0.2s;">
+                <div class="weather-main">
+                    <i id="current-icon" class="fas fa-sun weather-icon"></i>
+                    <div class="temp-display">
+                        <h1 id="current-temp" class="counter">0</h1><span class="unit">°C</span>
+                    </div>
+                </div>
+                <h2 id="city-name">--</h2>
+                <p class="description">Feels like <span id="feels-like">--</span>°C • <span id="weather-desc">--</span></p>
+            </section>
+
+            <!-- 5-Day Forecast -->
+            <section class="forecast card" style="animation-delay: 0.3s;">
+                <h3>Forecast</h3>
+                <div class="forecast-scroll" id="forecast-container">
+                    <!-- Forecast cards injected via JS -->
+                </div>
+            </section>
+
+            <!-- Extra Information / Statistics -->
+            <section class="extra-info card" style="animation-delay: 0.4s;">
+                <h3>Statistics</h3>
+                <div class="info-grid">
+                    <div class="info-card glass-card">
+                        <span class="label"><i class="fas fa-tint"></i> Humidity</span>
+                        <h4 id="humidity">--%</h4>
+                    </div>
+                    <div class="info-card glass-card">
+                        <span class="label"><i class="fas fa-wind"></i> Wind</span>
+                        <h4 id="wind">-- km/h</h4>
+                    </div>
+                    <div class="info-card glass-card">
+                        <span class="label"><i class="fas fa-compress-arrows-alt"></i> Pressure</span>
+                        <h4 id="pressure">-- hPa</h4>
+                    </div>
+                    <div class="info-card glass-card">
+                        <span class="label"><i class="fas fa-eye"></i> Visibility</span>
+                        <h4 id="visibility">-- km</h4>
+                    </div>
+                    <div class="info-card glass-card">
+                        <span class="label"><i class="fas fa-sun"></i> Sunrise</span>
+                        <h4 id="sunrise">--:--</h4>
+                    </div>
+                    <div class="info-card glass-card">
+                        <span class="label"><i class="fas fa-moon"></i> Sunset</span>
+                        <h4 id="sunset">--:--</h4>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
