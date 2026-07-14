@@ -5,21 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Dashboard</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Font Awesome for crisp icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="sunny"> <!-- Default background -->
+    
+    <!-- Canvas for alive weather particles -->
+    <div id="dynamic-bg"></div>
+
+    <div id="wave-container">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
     <div class="container">
-        
         <!-- Header & Search -->
         <header>
-            <div class="search-box card" style="animation-delay: 0.1s;">
-                <input type="text" id="search-input" placeholder="Search city...">
-                <button id="search-btn"><i class="fas fa-search"></i></button>
+            <div class="header-controls card" style="animation-delay: 0.1s;">
+                <button id="back-btn" class="hidden" title="Back to Cities"><i class="fas fa-chevron-left"></i></button>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search city...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
             </div>
-            <!-- Error message container -->
             <p id="error-msg"></p>
         </header>
+
+        <!-- Popular Cities Landing View -->
+        <div id="home-view" class="card" style="animation-delay: 0.2s;">
+            <h3 class="popular-title">Popular Cities</h3>
+            <div class="popular-cities-grid">
+                <div class="city-chip glass-card" data-city="London">🇬🇧 London</div>
+                <div class="city-chip glass-card" data-city="New York">🇺🇸 New York</div>
+                <div class="city-chip glass-card" data-city="Tokyo">🇯🇵 Tokyo</div>
+                <div class="city-chip glass-card" data-city="Paris">🇫🇷 Paris</div>
+                <div class="city-chip glass-card" data-city="Sydney">🇦🇺 Sydney</div>
+                <div class="city-chip glass-card" data-city="Dubai">🇦🇪 Dubai</div>
+            </div>
+        </div>
 
         <main id="weather-content" class="hidden">
             <!-- Current Weather Card -->
@@ -38,11 +61,11 @@
             <section class="forecast card" style="animation-delay: 0.3s;">
                 <h3>Forecast</h3>
                 <div class="forecast-scroll" id="forecast-container">
-                    <!-- Forecast cards injected via JS -->
+                    <!-- Cards injected via JS -->
                 </div>
             </section>
 
-            <!-- Extra Information / Statistics -->
+            <!-- Statistics -->
             <section class="extra-info card" style="animation-delay: 0.4s;">
                 <h3>Statistics</h3>
                 <div class="info-grid">
